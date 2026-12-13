@@ -7,7 +7,7 @@ name = "kryomrag"
 version = "0.1.0"
 description = "Enterprise AI Retrieval and Knowledge Intelligence Platform"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.13"
 license = "MIT"
 authors = [
     { name = "KryomLabs" }
@@ -18,7 +18,8 @@ dependencies = []
 api = [
     "fastapi>=0.115",
     "uvicorn[standard]>=0.30",
-    "pydantic-settings>=2.5"
+    "pydantic-settings>=2.5",
+    "python-dotenv>=1.0"
 ]
 database = [
     "sqlalchemy>=2.0",
@@ -41,6 +42,7 @@ include = ["packages*"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 python_files = ["test_*.py"]
+pythonpath = ["."]
 addopts = "-ra"
 
 [tool.ruff]
@@ -51,6 +53,7 @@ target-version = "py311"
 select = ["E", "F", "I", "UP", "B"]
 
 [tool.mypy]
-python_version = "3.11"
+python_version = "3.13"
 warn_return_any = true
 warn_unused_configs = true
+explicit_package_bases = true
