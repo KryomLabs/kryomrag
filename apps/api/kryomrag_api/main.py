@@ -17,9 +17,7 @@ logger = logging.getLogger("kryomrag.api")
 
 app = FastAPI(
     title="KryomRAG API",
-    description=(
-        "Enterprise AI Retrieval and Knowledge Intelligence Infrastructure."
-    ),
+    description=("Enterprise AI Retrieval and Knowledge Intelligence Infrastructure."),
     version=settings.app_version,
     docs_url="/docs" if not settings.is_production else None,
     redoc_url="/redoc" if not settings.is_production else None,

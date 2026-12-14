@@ -17,17 +17,13 @@ class Settings(BaseSettings):
     app_name: str = "KryomRAG"
     app_version: str = "0.1.0"
 
-    environment: Literal["development", "testing", "staging", "production"] = (
-        "development"
-    )
+    environment: Literal["development", "testing", "staging", "production"] = "development"
 
     debug: bool = False
     log_level: str = "INFO"
 
     database_url: SecretStr = Field(
-        default=SecretStr(
-            "postgresql+psycopg://kryomrag:kryomrag_dev@localhost:5432/kryomrag"
-        ),
+        default=SecretStr("postgresql+psycopg://kryomrag:kryomrag_dev@localhost:5432/kryomrag"),
         repr=False,
     )
 

@@ -20,10 +20,11 @@ class JsonFormatter(logging.Formatter):
             payload["request_id"] = request_id
 
         if record.exc_info:
-            record.exception_type = (record.exc_info[0].__name__
+            record.exception_type = (
+                record.exc_info[0].__name__
                 if record.exc_info and record.exc_info[0] is not None
                 else None
-)
+            )
 
         return json.dumps(payload, default=str)
 
