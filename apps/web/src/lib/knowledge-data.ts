@@ -1,0 +1,185 @@
+import type {
+  CollectionDetail,
+  KnowledgeDocument,
+  ProjectDetail,
+} from "./types";
+
+export const knowledgeDocuments: KnowledgeDocument[] = [
+  {
+    id: "doc-1",
+    name: "Retrieval quality signals in enterprise search.pdf",
+    type: "PDF",
+    size: "2.4 MB",
+    pages: 12,
+    status: "ready",
+    updatedAt: "12m ago",
+    collectionId: "collection-1",
+    projectId: "project-2",
+  },
+  {
+    id: "doc-2",
+    name: "Chunking strategies for long technical documents.html",
+    type: "HTML",
+    size: "480 KB",
+    status: "ready",
+    updatedAt: "1h ago",
+    collectionId: "collection-1",
+    projectId: "project-2",
+  },
+  {
+    id: "doc-3",
+    name: "Access control considerations for RAG.md",
+    type: "MD",
+    size: "96 KB",
+    status: "ready",
+    updatedAt: "3h ago",
+    collectionId: "collection-2",
+    projectId: "project-3",
+  },
+  {
+    id: "doc-4",
+    name: "Authorization RFC - tenant context.md",
+    type: "MD",
+    size: "72 KB",
+    status: "processing",
+    updatedAt: "Just now",
+    collectionId: "collection-2",
+    projectId: "project-3",
+  },
+  {
+    id: "doc-5",
+    name: "Customer interviews - research workflow.docx",
+    type: "DOCX",
+    size: "1.1 MB",
+    status: "queued",
+    updatedAt: "4m ago",
+    collectionId: "collection-3",
+    projectId: "project-1",
+  },
+  {
+    id: "doc-6",
+    name: "Evaluation rubric v2.pdf",
+    type: "PDF",
+    size: "840 KB",
+    pages: 8,
+    status: "ready",
+    updatedAt: "Yesterday",
+    collectionId: "collection-3",
+    projectId: "project-2",
+  },
+  {
+    id: "doc-7",
+    name: "Broken ingestion sample.csv",
+    type: "CSV",
+    size: "18 KB",
+    status: "failed",
+    updatedAt: "2d ago",
+    collectionId: "collection-3",
+  },
+  {
+    id: "doc-8",
+    name: "Knowledge graph QA notes.md",
+    type: "MD",
+    size: "44 KB",
+    status: "ready",
+    updatedAt: "Mon",
+    collectionId: "collection-1",
+    projectId: "project-1",
+  },
+];
+
+export const collectionDetails: CollectionDetail[] = [
+  {
+    id: "collection-1",
+    name: "AI Safety Papers",
+    description: "Core papers and notes on evaluation, retrieval, and alignment.",
+    updatedAt: "32m ago",
+    documents: knowledgeDocuments.filter(
+      (document) => document.collectionId === "collection-1",
+    ),
+  },
+  {
+    id: "collection-2",
+    name: "Internal RFCs",
+    description: "Architecture and security decisions for the platform.",
+    updatedAt: "3h ago",
+    documents: knowledgeDocuments.filter(
+      (document) => document.collectionId === "collection-2",
+    ),
+  },
+  {
+    id: "collection-3",
+    name: "Customer Research",
+    description: "Interview notes, rubrics, and research artifacts.",
+    updatedAt: "Yesterday",
+    documents: knowledgeDocuments.filter(
+      (document) => document.collectionId === "collection-3",
+    ),
+  },
+];
+
+export const projectDetails: ProjectDetail[] = [
+  {
+    id: "project-1",
+    name: "Research",
+    description: "Question answering over entity-linked research material.",
+    modeId: "research",
+    updatedAt: "18m ago",
+    members: 4,
+    collectionIds: ["collection-1", "collection-3"],
+    chats: [
+      {
+        id: "kg-1",
+        title: "Entity resolution notes",
+        updatedAt: "18m",
+        group: "Today",
+      },
+      {
+        id: "kg-2",
+        title: "Graph retrieval questions",
+        updatedAt: "2h",
+        group: "Today",
+      },
+    ],
+  },
+  {
+    id: "project-2",
+    name: "Engineering",
+    description: "Benchmarks, rubrics, and failure analysis for retrieval quality.",
+    modeId: "study",
+    updatedAt: "1h ago",
+    members: 3,
+    collectionIds: ["collection-1", "collection-3"],
+    chats: [
+      {
+        id: "reval-1",
+        title: "Chunking strategy comparison",
+        updatedAt: "1h",
+        group: "Today",
+      },
+      {
+        id: "reval-2",
+        title: "Evaluation rubric draft",
+        updatedAt: "Mon",
+        group: "Previous",
+      },
+    ],
+  },
+  {
+    id: "project-3",
+    name: "Business",
+    description: "Threat models, access-control notes, and RLS verification.",
+    modeId: "developer",
+    updatedAt: "3h ago",
+    members: 2,
+    collectionIds: ["collection-2"],
+    chats: [
+      {
+        id: "sec-1",
+        title: "RLS threat modeling notes",
+        updatedAt: "3h",
+        group: "Today",
+      },
+    ],
+  },
+];
