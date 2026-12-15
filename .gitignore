@@ -52,6 +52,7 @@ logs/
 data/
 storage/
 uploads/
+apps/api/models.json
 
 # Build and temporary files
 tmp/
