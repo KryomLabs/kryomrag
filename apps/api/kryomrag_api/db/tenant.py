@@ -17,9 +17,7 @@ def set_tenant_context(
     when the transaction commits or rolls back.
     """
     if not session.in_transaction():
-        raise RuntimeError(
-            "Tenant context must be set inside an active transaction."
-        )
+        raise RuntimeError("Tenant context must be set inside an active transaction.")
 
     session.execute(
         text(
@@ -48,9 +46,7 @@ def tenant_transaction(
     tenant-protected resources.
     """
     if session.in_transaction():
-        raise RuntimeError(
-            "A fresh database session is required for a tenant transaction."
-        )
+        raise RuntimeError("A fresh database session is required for a tenant transaction.")
 
     with session.begin():
         set_tenant_context(session, organization_id)

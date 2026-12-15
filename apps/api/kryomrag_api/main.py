@@ -6,6 +6,7 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
+from apps.api.kryomrag_api.api.routes.auth import router as auth_router
 from apps.api.kryomrag_api.api.routes.health import router as health_router
 from apps.api.kryomrag_api.core.config import settings
 from apps.api.kryomrag_api.core.logging import configure_logging
@@ -110,6 +111,11 @@ async def internal_exception_handler(
         },
     )
 
+
+app.include_router(
+    auth_router,
+    prefix=settings.api_prefix,
+)
 
 app.include_router(
     health_router,
