@@ -1,7 +1,8 @@
+import secrets
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import Field, SecretStr
+from pydantic import Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -33,6 +34,28 @@ class Settings(BaseSettings):
     database_pool_recycle: int = Field(default=1800, ge=60)
 
     api_prefix: str = "/v1"
+
+    jwt_secret_key: SecretStr = Field(
+        default_factory=lambda: SecretStr(secrets.token_urlsafe(64)),
+        repr=False,
+    )
+    jwt_algorithm: Literal["HS256", "HS384", "HS512"] = "HS256"
+    jwt_issuer: str = "kryomrag"
+    jwt_audience: str = "kryomrag-api"
+    jwt_access_token_expire_minutes: int = Field(default=15, ge=1, le=1440)
+
+    @model_validator(mode="after")
+    def validate_jwt_secret(self) -> "Settings":
+        if self.environment in {"staging", "production"}:
+            if "jwt_secret_key" not in self.model_fields_set:
+                raise ValueError(
+                    "KRYOMRAG_JWT_SECRET_KEY must be configured in staging and production."
+                )
+
+            if len(self.jwt_secret_key.get_secret_value()) < 32:
+                raise ValueError("KRYOMRAG_JWT_SECRET_KEY must be at least 32 characters.")
+
+        return self
 
     @property
     def is_production(self) -> bool:
