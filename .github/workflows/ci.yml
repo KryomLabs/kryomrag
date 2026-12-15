@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck:web
+      - run: npm run lint:web
+      - run: npm run build:web
+
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r apps/api/requirements-test.txt
+      - name: Syntax check
+        run: find apps/api -name "*.py" -not -path "*/tests/*" -print0 | xargs -0 python -m py_compile
+      - name: Backend tests
+        working-directory: apps/api
+        run: python -m pytest tests -v --cov=rag_service --cov=main --cov-report=term
+        env:
+          JWT_SECRET: ci-test-secret-that-is-long-enough
+          KRYOMRAG_ENVIRONMENT: testing
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Compose
+        run: docker compose config --quiet
+        env:
+          JWT_SECRET: ci-test-secret-that-is-long-enough
+          ENCRYPTION_KEY: vIQWBrM1BUZzg8t6od9E3rnqDucGdkyOOTVpXoRzBoE=
+
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: NPM security audit
+        run: npm audit --audit-level=high
